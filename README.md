@@ -8,19 +8,7 @@ This dataset presents a time-series regression problem. Since rental behavior va
 
 ## 🛠️ Technologies Used
 
-* **Language:** Python 3.x
 * **Data Analysis:** Pandas, NumPy
 * **Visualization:** Matplotlib, Seaborn
 * **Machine Learning:** Scikit-Learn, XGBoost
 * **Deep Learning:** TensorFlow / Keras
-
-## 🧠 Methodology and Approach
-
-### 1. Temporal Cross-Validation (Custom Split)
-Since the Kaggle Test set covers days 20 to the end of each month, a custom validation strategy was designed to prevent **data leakage** and simulate real-world forecasting conditions:
-* **Train Set:** Days 1 to 15 of each month.
-* **Validation Set:** Days 16 to 17 (used for hyperparameter tuning and Early Stopping).
-* **Internal Test Set:** Days 18 to 19 (used for final metric evaluation).
-
-### 2. Feature Engineering
-* **Cyclical Encoding:** `hour` and `month` variables were transformed using Sine and Cosine functions to preserve temporal continuity (e.g., the model understands that 23:00 is close to
